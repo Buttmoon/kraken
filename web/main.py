@@ -3,6 +3,9 @@ import uvicorn
 from core.logger import init_logging
 from database.session import async_engine
 from sqlalchemy import text
+from routes import (
+    video,
+)
 
 
 def add_event_handlers(app: FastAPI):
@@ -18,25 +21,7 @@ def add_event_handlers(app: FastAPI):
 
 
 def add_routers(app: FastAPI):
-    pass
-    # app.include_router(actor_type.router)
-    # app.include_router(employee.router)
-    # app.include_router(document.router)
-    # app.include_router(document_type.router)
-    # app.include_router(event_route.router)
-    # app.include_router(event_type.router)
-    # app.include_router(event_instance.router)
-    # app.include_router(role.router)
-    # app.include_router(internal.router)
-    # app.include_router(event_log.router)
-    # app.include_router(certificate.router)
-    # app.include_router(files.router)
-    # app.include_router(event_instance_actor.router)
-    # app.include_router(param.router)
-    # app.include_router(document_setting.router)
-    # app.include_router(cert_order.router)
-    # app.include_router(taxcom.router)
-    # app.include_router(mchd.router)
+    app.include_router(video.router)
 
 
 def get_app():

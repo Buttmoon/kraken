@@ -3,8 +3,8 @@ from sqlalchemy import func, select, delete, insert
 from starlette import status
 
 from models import Video
-from web.services.base import Service
-from web.schemas.kraken_video import KrakenVideoGetRequest, KrakenVideoResponse, KrakenVideoCreateRequest
+from services.base import Service
+from schemas.kraken_video import KrakenVideoGetRequest, KrakenVideoResponse, KrakenVideoCreateRequest
 import logging
 from sqlalchemy.orm import selectinload
 

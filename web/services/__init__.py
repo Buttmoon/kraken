@@ -3,6 +3,8 @@ from starlette.requests import Request
 from fastapi import Depends
 from core.dependencies import get_session
 from services.video import KrakenVideoService
+from functools import cached_property
+
 
 
 class Container:
@@ -10,5 +12,6 @@ class Container:
         self.request = request
         self.session = session
 
+    @cached_property
     def kraken_video(self) -> KrakenVideoService:
         return KrakenVideoService(self.request, self.session)

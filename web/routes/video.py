@@ -14,13 +14,42 @@ router = APIRouter(
     tags=['kraken'],
 )
 
+
 @router.get(
-    "api/get-kraken-video/",
+    "api/list-kraken-videos/",
+    status_code=status.HTTP_200_OK,
+    response_model=list[KrakenVideoResponse],
+    summary="Видео для кракена",
+    description='Ручка, возвращющая лист видео',
+    responses={}
+)
+async def list_kraken_videos(
+        request: Request, container: Container = Depends()
+):
+    return await container.kraken_video.list()
+
+
+@router.get(
+    "api/kraken-video/",
     status_code=status.HTTP_200_OK,
     response_model=KrakenVideoResponse,
     summary="Видео для кракена",
     description='Ручка, возвращющая конкретное видео',
     responses={404: {"description": "Not found"}}
 )
-async def get_kraken_video(request: Request, container: Container = Depends()):
-    pass
+async def get_kraken_vide(
+        request: KrakenVideoGetRequest = Depends(),  container: Container = Depends()
+):
+    return await container.kraken_video.get(request)
+
+
+@router.post(
+    'api/kraken-video/',
+    status_code=status.HTTP_201_CREATED,
+    response_model=KrakenVideoResponse,
+    responses={}
+)
+async def add_kraken_video(
+        request: KrakenVideoCreateRequest, container: Container = Depends()
+):
+    return await container.kraken_video.create(request)

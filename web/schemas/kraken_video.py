@@ -1,17 +1,17 @@
 from pydantic import Field
 
-from web.schemas import BaseSchema
-from typing import Optional
+from schemas import BaseSchema
+from typing import Optional, Union
 
 
 class KrakenVideoGetRequest(BaseSchema):
     url: Optional[str] = Field(
-        ...,
+        None,
         title='Ссылка на видео',
         description='Ссылка на видео',
     )
-    youtube_id: Optional[str] = Field(
-        ...,
+    youtube_id: Union[Optional[str] | Optional[None]] = Field(
+        None,
         title='Уникальный идентификатор видео',
         description='Уникальный идентификатор видео на ютубе',
     )
@@ -31,12 +31,12 @@ class KrakenVideoResponse(BaseSchema):
         title='Ссылка на видео',
         description='Ссылка на видео',
     )
-    tag: Optional[str] = Field(
+    tag: Union[Optional[str] | Optional[None]] = Field(
         ...,
         title='Поисковой запрос',
         description='Поисковой запрос для поиска видео',
     )
-    youtube_id: Optional[str] = Field(
+    youtube_id: Union[Optional[str] | Optional[None]] = Field(
         ...,
         title='Уникальный идентификатор видео',
         description='Уникальный идентификатор видео на ютубе',
