@@ -9,7 +9,7 @@ import logging
 from sqlalchemy.orm import selectinload
 
 
-class VideoService(Service):
+class KrakenVideoService(Service):
     async def list(self):
         query = select(Video)
         result = await self.session.scalar(query.options(selectinload(Video.id)))
@@ -32,6 +32,7 @@ class VideoService(Service):
         logging.info(f"Выполнен запрос на получение видео для кракена {query}")
         return KrakenVideoResponse.from_orm(query)
 
+    # TODO Переписать при расширении функционала
     async def create(self, data: KrakenVideoCreateRequest):
         await self.session.execute(
             delete(Video).where(Video.url != data.url)
