@@ -1,0 +1,4 @@
+python-dotenv==1.0.1
+
+#web request
+httpx==0.26.0
