@@ -17,7 +17,7 @@ class KrakenVideoGetRequest(BaseSchema):
     )
 
     class Config:
-        schema_extra = {
+        json_schema_extra = {
             "example": {
                 "url": "https://www.example.com",
                 "youtube_id": "Dsa3w-Wsda",
@@ -43,7 +43,7 @@ class KrakenVideoResponse(BaseSchema):
     )
 
     class Config:
-        schema_extra = {
+        json_schema_extra = {
             "example": {
                 "url": "https://www.example.com",
                 "tag": "Search for beat",

@@ -3,12 +3,12 @@ import enum
 from typing import Generic, TypeVar
 
 from pydantic import BaseModel, Field
-from pydantic.generics import GenericModel
+# from pydantic.generics import GenericModel
 
 
 class BaseSchema(BaseModel):
     class Config:
-        orm_mode = True
+        from_attributes = True
         json_encoders = {
             decimal.Decimal: decimal.Decimal.__float__,
         }
@@ -22,7 +22,7 @@ class DetailSchema(BaseSchema):
     )
 
     class Config:
-        schema_extra = {
+        json_schema_extra = {
             "example": {
                 "detail": "Какое-то информативное сообщение.",
             }
@@ -50,7 +50,7 @@ class PaginatedSearch(BaseSchema):
         return self.page * self.size - self.size
 
     class Config:
-        schema_extra = {
+        json_schema_extra = {
             "example": {
                 "page": 1,
                 "size": 25,
@@ -85,7 +85,7 @@ class PaginatedSearchResponseMeta(BaseSchema):
     )
 
     class Config:
-        schema_extra = {
+        json_schema_extra = {
             "example": {
                 "page": 1,
                 "size": 25,
@@ -98,7 +98,7 @@ class PaginatedSearchResponseMeta(BaseSchema):
 T = TypeVar("T")
 
 
-class PaginatedSearchResponse(GenericModel, Generic[T]):
+class PaginatedSearchResponse(BaseModel, Generic[T]):
     meta: PaginatedSearchResponseMeta = Field(
         ...,
         title="Мета-информация пагинации",
@@ -124,7 +124,7 @@ class StatusResponse(BaseSchema):
     )
 
     class Config:
-        schema_extra = {
+        json_schema_extra = {
             "example": {
                 "id": "created",
                 "name": "Новое",

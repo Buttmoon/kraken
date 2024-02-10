@@ -6,7 +6,6 @@ from services.video import KrakenVideoService
 from functools import cached_property
 
 
-
 class Container:
     def __init__(self, request: Request, session: AsyncSession = Depends(get_session)):
         self.request = request
