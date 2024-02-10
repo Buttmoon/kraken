@@ -16,7 +16,7 @@ router = APIRouter(
 
 
 @router.get(
-    "api/list-kraken-videos/",
+    "/api/list-kraken-videos/",
     status_code=status.HTTP_200_OK,
     response_model=list[KrakenVideoResponse],
     summary="Видео для кракена",
@@ -26,11 +26,12 @@ router = APIRouter(
 async def list_kraken_videos(
         request: Request, container: Container = Depends()
 ):
+    print("__here")
     return await container.kraken_video.list()
 
 
 @router.get(
-    "api/kraken-video/",
+    "/api/kraken-video/",
     status_code=status.HTTP_200_OK,
     response_model=KrakenVideoResponse,
     summary="Видео для кракена",
@@ -44,7 +45,7 @@ async def get_kraken_vide(
 
 
 @router.post(
-    'api/kraken-video/',
+    '/api/kraken-video/',
     status_code=status.HTTP_201_CREATED,
     response_model=KrakenVideoResponse,
     responses={}
