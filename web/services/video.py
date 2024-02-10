@@ -1,22 +1,22 @@
 from fastapi import HTTPException
-from sqlalchemy import func, select, delete, insert
+from sqlalchemy import select, delete, insert
 from starlette import status
 
 from models import Video
 from services.base import Service
 from schemas.kraken_video import KrakenVideoGetRequest, KrakenVideoResponse, KrakenVideoCreateRequest
 import logging
-from sqlalchemy.orm import selectinload
 
 
 class KrakenVideoService(Service):
     async def list(self):
-        query = select(Video)
-        result = await self.session.scalar(query.options(selectinload(Video.id)))
-        return [KrakenVideoResponse.from_orm(r) for r in result]
+        videos = await self.session.scalars(
+            select(Video)
+        )
+        return [KrakenVideoResponse.from_orm(r) for r in videos]
 
     async def get(self, data: KrakenVideoGetRequest):
-        if data.get('youtube_id'):
+        if data.youtube_id:
             query = await self.session.scalar(
                 select(Video).where(Video.youtube_id == data.youtube_id)
             )
@@ -38,18 +38,14 @@ class KrakenVideoService(Service):
             delete(Video).where(Video.url != data.url)
         )
 
-        video_id = await self.session.scalar(
+        video = await self.session.scalar(
             insert(Video)
             .values(
                 url=data.url,
-                tag=data.tag if data.get('tag') else "",
-                youtube_id=data.youtube_id if data.get('youtube_id') else ""
+                tag=data.tag,
+                youtube_id=data.youtube_id,
             ).returning(Video)
         )
-        logging.info(f'Добавлено видео для кракена {video_id}')
+        logging.info(f'Добавлено видео для кракена {video.id}')
 
-        query = await self.session.scalar(
-            select(Video).where(Video.id == video_id)
-        )
-
-        return KrakenVideoResponse.from_orm(query)
+        return KrakenVideoResponse.from_orm(video)

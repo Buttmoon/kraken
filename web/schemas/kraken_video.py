@@ -5,12 +5,12 @@ from typing import Optional, Union
 
 
 class KrakenVideoGetRequest(BaseSchema):
-    url: Optional[str] = Field(
+    url: Optional[Union[str, None]] = Field(
         None,
         title='Ссылка на видео',
         description='Ссылка на видео',
     )
-    youtube_id: Union[Optional[str] | Optional[None]] = Field(
+    youtube_id: Optional[Union[str, None]] = Field(
         None,
         title='Уникальный идентификатор видео',
         description='Уникальный идентификатор видео на ютубе',
@@ -31,13 +31,13 @@ class KrakenVideoResponse(BaseSchema):
         title='Ссылка на видео',
         description='Ссылка на видео',
     )
-    tag: Union[Optional[str] | Optional[None]] = Field(
-        ...,
+    tag: Optional[Union[str, None]] = Field(
+        None,
         title='Поисковой запрос',
         description='Поисковой запрос для поиска видео',
     )
-    youtube_id: Union[Optional[str] | Optional[None]] = Field(
-        ...,
+    youtube_id: Optional[Union[str, None]] = Field(
+        None,
         title='Уникальный идентификатор видео',
         description='Уникальный идентификатор видео на ютубе',
     )

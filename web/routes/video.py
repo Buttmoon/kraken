@@ -26,7 +26,6 @@ router = APIRouter(
 async def list_kraken_videos(
         request: Request, container: Container = Depends()
 ):
-    print("__here")
     return await container.kraken_video.list()
 
 
