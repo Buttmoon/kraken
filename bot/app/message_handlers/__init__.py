@@ -1,0 +1,1 @@
+from app.message_handlers.handle_start import handle_start
