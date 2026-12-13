@@ -12,7 +12,7 @@ Use Python 3.12 and a disposable PostgreSQL database. Create a virtual environme
     python -m alembic upgrade head
     python -m uvicorn main:get_app --factory --host 127.0.0.1
 
-The test runs without PostgreSQL. It creates a temporary SQLite database and exercises both lookup paths, retention and error responses. Run migrations only on a database you intend to change. The historical Compose stub does not provision these services.
+The test runs without PostgreSQL. It creates a temporary SQLite database and exercises both lookup paths, retention and error responses. Run migrations only on a database you intend to change. To provision a local database with Docker Compose, set DB_PASS in .env and run `docker compose up -d --wait db` at the repository root before applying migrations. Set DB_PORT to a free port if 5432 is occupied. Compose starts only PostgreSQL. The API and bot run separately.
 
 ## Try it
 
