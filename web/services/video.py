@@ -1,11 +1,16 @@
+import logging
+
 from fastapi import HTTPException
-from sqlalchemy import select, delete, insert
+from sqlalchemy import insert, select
 from starlette import status
 
 from models import Video
+from schemas.kraken_video import (
+    KrakenVideoCreateRequest,
+    KrakenVideoGetRequest,
+    KrakenVideoResponse,
+)
 from services.base import Service
-from schemas.kraken_video import KrakenVideoGetRequest, KrakenVideoResponse, KrakenVideoCreateRequest
-import logging
 
 
 class KrakenVideoService(Service):
@@ -13,9 +18,11 @@ class KrakenVideoService(Service):
         videos = await self.session.scalars(
             select(Video)
         )
-        return [KrakenVideoResponse.from_orm(r) for r in videos]
+        return [KrakenVideoResponse.model_validate(r) for r in videos]
 
     async def get(self, data: KrakenVideoGetRequest):
+        if not (data.youtube_id or data.url):
+            raise HTTPException(422, "Provide youtube_id or url")
         if data.youtube_id:
             query = await self.session.scalar(
                 select(Video).where(Video.youtube_id == data.youtube_id)
@@ -29,15 +36,11 @@ class KrakenVideoService(Service):
                 status.HTTP_404_NOT_FOUND, "Видео не найдено"
             )
 
-        logging.info(f"Выполнен запрос на получение видео для кракена {query}")
-        return KrakenVideoResponse.from_orm(query)
+        logging.getLogger(__name__).info(f"Выполнен запрос на получение видео для кракена {query.id}")
+        return KrakenVideoResponse.model_validate(query)
 
     # TODO Переписать при расширении функционала
     async def create(self, data: KrakenVideoCreateRequest):
-        await self.session.execute(
-            delete(Video).where(Video.url != data.url)
-        )
-
         video = await self.session.scalar(
             insert(Video)
             .values(
@@ -46,6 +49,6 @@ class KrakenVideoService(Service):
                 youtube_id=data.youtube_id,
             ).returning(Video)
         )
-        logging.info(f'Добавлено видео для кракена {video.id}')
+        logging.getLogger(__name__).info(f'Добавлено видео для кракена {video.id}')
 
-        return KrakenVideoResponse.from_orm(video)
+        return KrakenVideoResponse.model_validate(video)

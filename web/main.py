@@ -1,23 +1,25 @@
-from fastapi import FastAPI
+from contextlib import asynccontextmanager
+
 import uvicorn
+from fastapi import FastAPI
+from sqlalchemy import text
+
 from core.logger import init_logging
 from database.session import async_engine
-from sqlalchemy import text
 from routes import (
     video,
 )
 
 
-def add_event_handlers(app: FastAPI):
-    async def internal_():
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    try:
         init_logging()
-
-    async def check_db():
         async with async_engine.begin() as conn:
             await conn.execute(text("SELECT 1"))
-
-    app.add_event_handler("startup", internal_)
-    app.add_event_handler("startup", check_db)
+        yield
+    finally:
+        await async_engine.dispose()
 
 
 def add_routers(app: FastAPI):
@@ -26,10 +28,9 @@ def add_routers(app: FastAPI):
 
 def get_app():
     app = FastAPI(
-        title='webservice'
+        title='Video metadata', lifespan=lifespan
     )
     add_routers(app)
-    add_event_handlers(app)
     return app
 
 
